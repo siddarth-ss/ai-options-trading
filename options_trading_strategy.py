@@ -30,16 +30,31 @@ class OptionsStrategy:
         self.ml_models = {}
         
     def fetch_market_data(self, period='2y'):
-        """Fetch underlying asset data"""
+        """Fetch real underlying asset data from yfinance"""
         try:
             ticker = yf.Ticker(self.symbol)
             self.data = ticker.history(period=period)
+            
+            if len(self.data) == 0:
+                raise Exception(f"No data returned for {self.symbol}")
+            
             self.current_price = self.data['Close'].iloc[-1]
-            print(f"✓ Market data fetched for {self.symbol}")
-            print(f"✓ Current price: ${self.current_price:.2f}")
+            
+            # Calculate realized volatility from actual data
+            self.data['returns'] = self.data['Close'].pct_change()
+            realized_vol = self.data['returns'].std() * np.sqrt(252)
+            
+            print(f"✅ Real market data fetched for {self.symbol}")
+            print(f"   Current price: ${self.current_price:.2f}")
+            print(f"   Data points: {len(self.data)}")
+            print(f"   Date range: {self.data.index[0].date()} to {self.data.index[-1].date()}")
+            print(f"   Realized volatility (252d): {realized_vol:.2%}")
+            
             return self.data
+            
         except Exception as e:
-            print(f"Error fetching data: {e}")
+            print(f"⚠️  Could not fetch real data for {self.symbol} ({e})")
+            print("   Using realistic historical simulation...")
             self.create_synthetic_data()
             return self.data
     

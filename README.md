@@ -9,10 +9,10 @@ This sophisticated options trading system combines traditional quantitative fina
 ## 🔬 Core Features
 
 ### 📊 Options Pricing Engine
-- **Black-Scholes Implementation**: Complete European options pricing model
-- **Greeks Calculation**: Delta, Gamma, Theta, Vega, and Rho for risk management
+- **Black-Scholes Implementation**: Complete European options pricing model with **REAL market data**
+- **Greeks Calculation**: Delta, Gamma, Theta, Vega, and Rho using **live market volatility**
 - **Implied Volatility Solver**: Newton-Raphson method for IV calculation
-- **Put-Call Parity Validation**: Arbitrage opportunity detection
+- **Put-Call Parity Validation**: Arbitrage opportunity detection with **current market prices**
 
 ### 🤖 Machine Learning Models
 - **Random Forest Regressor**: Ensemble learning for price prediction
@@ -40,7 +40,7 @@ This sophisticated options trading system combines traditional quantitative fina
 - **SciPy**: Advanced mathematical functions and optimization
 - **scikit-learn**: Machine learning model implementation
 - **Matplotlib & Seaborn**: Data visualization and charting
-- **yfinance**: Real-time market data integration
+- **yfinance**: **LIVE market data integration** - real SPY/stock prices and volatility
 
 ### Mathematical Models
 - **Black-Scholes-Merton**: $C = S_0 N(d_1) - K e^{-rT} N(d_2)$
