@@ -1,4 +1,4 @@
-# AI-Powered Options Trading Strategy
+# ML driven Options Trading Strategy
 
 **Machine learning model for options pricing using Black-Scholes-Merton framework with Greeks calculation, implied volatility modeling, and real-time strategy optimization.**
 
